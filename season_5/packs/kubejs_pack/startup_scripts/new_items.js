@@ -23,7 +23,6 @@ StartupEvents.registry('item', event => {
         .displayName('Pet Protection Charm')
         .texture('kubejs:item/pet_protection_charm')
         .maxStackSize(16)
-        .glow(true)
         .description('Right click on your pet to toggle invulnerability. Only works for tamed pets.')
         
 })
