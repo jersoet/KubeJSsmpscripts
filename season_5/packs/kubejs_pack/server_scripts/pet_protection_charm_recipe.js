@@ -1,4 +1,5 @@
-ServerEvents.recipes(event => {
+serverEvents.recipes(event => {
+
   const incompleteCharm = 'kubejs:incomplete_pet_protection_charm'
 
   event.recipes.create.sequenced_assembly(
@@ -9,10 +10,10 @@ ServerEvents.recipes(event => {
         incompleteCharm,
         [incompleteCharm, 'create:gold_sheet']
       ),
-      //event.recipes.create.filling(
+      // Uncomment below if you want the Resistance II potion filling step:
+      // event.recipes.create.filling(
       //   incompleteCharm,
-      //   incompleteCharm,
-      //   Fluid.of('create:potion', 250, {potion:"apothic_attributes:strong_resistance"})
+      //   [incompleteCharm, Fluid.of('create:potion', 250, { Potion: 'apothic_attributes:strong_resistance' })]
       // ),
       event.recipes.create.deploying(
         incompleteCharm,
