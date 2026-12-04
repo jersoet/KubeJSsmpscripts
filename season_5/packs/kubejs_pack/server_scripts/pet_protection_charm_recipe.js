@@ -4,17 +4,16 @@ ServerEvents.recipes(event => {
 
   event.recipes.create.sequenced_assembly(
     ['kubejs:pet_protection_charm'],
-    'create:precision_mechanism',
+    'minecraft:totem_of_undying',
     [
       event.recipes.create.deploying(
         incompleteCharm,
-        [incompleteCharm, 'create:gold_sheet']
+        [incompleteCharm, 'create:golden_sheet']
       ),
-      // Uncomment below if you want the Resistance II potion filling step:
-      // event.recipes.create.filling(
-      //   incompleteCharm,
-      //   [incompleteCharm, Fluid.of('create:potion', 250, { Potion: 'apothic_attributes:strong_resistance' })]
-      // ),
+      event.recipes.create.filling(
+        incompleteCharm,
+        [incompleteCharm, Fluid.of('createnuclear:uranium', 1000)]
+      ),
       event.recipes.create.deploying(
         incompleteCharm,
         [incompleteCharm, 'minecraft:nether_star']

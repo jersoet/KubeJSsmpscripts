@@ -2,7 +2,7 @@ ItemEvents.entityInteracted('kubejs:pet_protection_charm', (event) => {
   const player = event.player
   const entity = event.target
 
-  if (entity.getOwner() == player) {
+  if (entity.getOwnerUUID() == player.uuid) {
     event.cancel()
 
     const protected = !entity.persistentData.getBoolean('kubejs_pet_protected')
