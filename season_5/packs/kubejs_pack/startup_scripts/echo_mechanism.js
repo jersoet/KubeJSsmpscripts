@@ -18,4 +18,9 @@ StartupEvents.registry('item', event => {
         .displayName('Incomplete Nuclear Mechanism')
         .texture('kubejs:item/incomplete_nuclear_mechanism')
         .maxStackSize(64)
+
+    event.create('pet_protection_charm')
+        .displayName('Pet Protection Charm')
+        .texture('kubejs:item/pet_protection_charm')
+        .maxStackSize(16)
 })
