@@ -7,8 +7,8 @@ ServerEvents.recipes(event => {
     [
       event.recipes.create.deploying(
         incompleteCharm,
-        incompleteCharm,
-        'create:gold_sheet'
+        [incompleteCharm,
+        'create:gold_sheet']
       ),
 
       //event.recipes.create.filling(
@@ -20,13 +20,13 @@ ServerEvents.recipes(event => {
       event.recipes.create.deploying(
         incompleteCharm,
         incompleteCharm,
-        'minecraft:nether_star'
+        ['minecraft:nether_star']
       ),
 
       event.recipes.create.deploying(
         incompleteCharm,
         incompleteCharm,
-        'alexscaves:immortal_embryo'
+        ['alexscaves:immortal_embryo']
       ),
 
       event.recipes.create.pressing(
