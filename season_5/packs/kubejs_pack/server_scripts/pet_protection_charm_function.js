@@ -16,7 +16,7 @@ ItemEvents.entityInteracted((event) => {
   const owner = entity.getOwner ? entity.getOwner() : null
   if (!owner || owner.uuid.toString() !== player.uuid.toString()) return
 
-  event.cancel()
+  //event.cancel()
 
   const isProtected = !entity.persistentData.getBoolean('kubejs_pet_protected')
   entity.persistentData.putBoolean('kubejs_pet_protected', isProtected)

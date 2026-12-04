@@ -29,5 +29,5 @@ ServerEvents.recipes(event => {
     ]
   )
     .transitionalItem(incompleteCharm)
-    .loops(1)
+    .loops(10)
 })
