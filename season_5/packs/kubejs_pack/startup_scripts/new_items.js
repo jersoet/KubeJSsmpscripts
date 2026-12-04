@@ -29,8 +29,3 @@ StartupEvents.registry('item', event => {
         .texture('kubejs:item/pet_protection_charm')
         .maxStackSize(1)
 })
-
-StartupEvents.registry('potion', event => {
-    event.create('resistance_2')
-        .effect('minecraft:resistance', 1800, 1)
-})
