@@ -11,11 +11,11 @@ ServerEvents.recipes(event => {
         'create:gold_sheet'
       ),
 
-      event.recipes.create.filling(
-        incompleteCharm,
-        incompleteCharm,
-        Fluid.of('create:potion', 250, {potion:"apothic_attributes:strong_resistance"})
-      ),
+      //event.recipes.create.filling(
+      //   incompleteCharm,
+      //   incompleteCharm,
+      //   Fluid.of('create:potion', 250, {potion:"apothic_attributes:strong_resistance"})
+      // ),
 
       event.recipes.create.deploying(
         incompleteCharm,
