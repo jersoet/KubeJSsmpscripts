@@ -7,28 +7,21 @@ ServerEvents.recipes(event => {
     [
       event.recipes.create.deploying(
         incompleteCharm,
-        [incompleteCharm,
-        'create:gold_sheet']
+        [incompleteCharm, 'create:gold_sheet']
       ),
-
       //event.recipes.create.filling(
       //   incompleteCharm,
       //   incompleteCharm,
       //   Fluid.of('create:potion', 250, {potion:"apothic_attributes:strong_resistance"})
       // ),
-
       event.recipes.create.deploying(
         incompleteCharm,
-        incompleteCharm,
-        ['minecraft:nether_star']
+        [incompleteCharm, 'minecraft:nether_star']
       ),
-
       event.recipes.create.deploying(
         incompleteCharm,
-        incompleteCharm,
-        ['alexscaves:immortal_embryo']
+        [incompleteCharm, 'alexscaves:immortal_embryo']
       ),
-
       event.recipes.create.pressing(
         incompleteCharm,
         incompleteCharm
