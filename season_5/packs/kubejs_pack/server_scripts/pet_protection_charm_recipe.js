@@ -14,7 +14,7 @@ ServerEvents.recipes(event => {
       event.recipes.create.filling(
         incompleteCharm,
         incompleteCharm,
-        Fluid.of('minecraft:potion', 250, {Potion: 'minecraft:resistance'})
+        Fluid.of('create:potion', 250, {potion:"apothic_attributes:strong_resistance"})
       ),
 
       event.recipes.create.deploying(
