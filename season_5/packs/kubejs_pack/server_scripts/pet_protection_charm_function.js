@@ -14,7 +14,7 @@ ItemEvents.entityInteracted((event) => {
   const entity = event.target
 
   const owner = entity.getOwner ? entity.getOwner() : null
-  if (!owner || owner.uuid.toString() !== player.uuid.toString()) return
+  if (!owner || owner.uuid.toString() !== player.uuid.toString() || !entity.isPassive()) return
 
   //event.cancel()
 
