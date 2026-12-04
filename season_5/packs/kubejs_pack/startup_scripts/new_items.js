@@ -25,5 +25,5 @@ StartupEvents.registry('item', event => {
         .maxStackSize(16)
         .glow(true)
         .description('Right click on your pet to toggle invulnerability. Only works for tamed pets.')
-        .
+        
 })
