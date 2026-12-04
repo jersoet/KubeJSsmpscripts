@@ -1,4 +1,4 @@
-serverEvents.recipes(event => {
+ServerEvents.recipes(event => {
 
   const incompleteCharm = 'kubejs:incomplete_pet_protection_charm'
 
