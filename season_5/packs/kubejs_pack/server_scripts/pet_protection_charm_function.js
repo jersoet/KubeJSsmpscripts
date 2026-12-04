@@ -3,8 +3,13 @@ ItemEvents.entityInteracted('kubejs:pet_protection_charm', (event) => {
   const entity = event.target
 
   if (entity.getOwner() == player) {
-    // Toggle invulnerability for the entity and cancel the event to prevent any other interactions
-    cancel(event)
+    event.cancel()
     entity.setInvulnerable(!entity.isInvulnerable())
+    entity.setGlowing(true)
+    event.server.scheduleInTicks(40, () => {
+      if (entity.isAlive()) {
+        entity.setGlowing(false)
+      }
+    })
   }
 })
