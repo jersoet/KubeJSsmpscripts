@@ -1,43 +1,47 @@
 ServerEvents.recipes(event => {
-  const incompleteMechanism = 'kubejs:incomplete_nuclear_mechanism'
+  const incompleteCharm = 'kubejs:incomplete_pet_protection_charm'
+
+  event.shapeless(
+    Item.of('minecraft:potion', '{Potion:"kubejs:resistance_2"}'),
+    [
+      Item.of('minecraft:potion', '{Potion:"minecraft:awkward"}'),
+      'minecraft:glowstone_dust'
+    ]
+  )
 
   event.recipes.create.sequenced_assembly(
-    ['kubejs:nuclear_mechanism'],
+    ['kubejs:pet_protection_charm'],
     'create:precision_mechanism',
     [
       event.recipes.create.deploying(
-        incompleteMechanism,
-        [incompleteMechanism, 'create:gold_sheet']
+        incompleteCharm,
+        incompleteCharm,
+        'create:gold_sheet'
       ),
       event.recipes.create.filling(
-        incompleteMechanism,
-        [incompleteMechanism, Fluid.of('minecraft:potion{Potion:minecraft:strong_resistance}', 1000)] // HOW DO I MAKE IT RESISTANCE 2
+        incompleteCharm,
+        incompleteCharm,
+        Fluid.of('create:potion', 250, {
+          Bottle: 'REGULAR',
+          Potion: 'kubejs:resistance_2'
+        })
       ),
       event.recipes.create.deploying(
-        incompleteMechanism,
-        [incompleteMechanism, 'minecraft:nether_star']
+        incompleteCharm,
+        incompleteCharm,
+        'minecraft:nether_star'
       ),
       event.recipes.create.deploying(
-        incompleteMechanism,
-        [incompleteMechanism, 'alexscaves:immortal_embryo']
+        incompleteCharm,
+        incompleteCharm,
+        'alexscaves:immortal_embryo'
       ),
       event.recipes.create.pressing(
-        incompleteMechanism,
-        incompleteMechanism
+        incompleteCharm,
+        incompleteCharm
       )
     ]
   )
-    .transitionalItem(incompleteMechanism)
+    .transitionalItem(incompleteCharm)
     .loops(1)
-
-  event.replaceInput(
-    { output: 'createnuclear:reactor_core' },
-    'create:precision_mechanism',
-    'kubejs:nuclear_mechanism'
-  )
-  event.replaceInput(
-    { output: 'createnuclear:reactor_core' },
-    'createnuclear:uranium_bucket',
-    'minecraft:nether_star'
-    )
 })

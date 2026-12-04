@@ -35,4 +35,10 @@ ServerEvents.recipes(event => {
     'create:precision_mechanism',
     'kubejs:nuclear_mechanism'
   )
+  
+  event.replaceInput(
+    { output: 'createnuclear:reactor_core' },
+    'createnuclear:uranium_bucket',
+    'minecraft:nether_star'
+    )
 })

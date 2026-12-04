@@ -23,4 +23,14 @@ StartupEvents.registry('item', event => {
         .displayName('Pet Protection Charm')
         .texture('kubejs:item/pet_protection_charm')
         .maxStackSize(16)
+
+    event.create('incomplete_pet_protection_charm')
+        .displayName('Incomplete Pet Protection Charm')
+        .texture('kubejs:item/pet_protection_charm')
+        .maxStackSize(1)
+})
+
+StartupEvents.registry('potion', event => {
+    event.create('resistance_2')
+        .effect('minecraft:resistance', 1800, 1)
 })
