@@ -6,79 +6,46 @@ const applyPetProtectionEffects = (entity) => {
   entity.potionEffects.add('createnuclear:iodine', 200, 199, false, false)
 }
 
-const updateCharmGlint = (stack, shouldGlow) => {
-  if (!stack || stack.isEmpty() || stack.id !== 'kubejs:pet_protection_charm') return
+const canProtectEntity = (player, entity) => {
+  if (!entity || !entity.isLiving()) return false
 
-  const currentlyGlowing = stack.has('minecraft:enchantment_glint_override')
-  if (shouldGlow && !currentlyGlowing) {
-    stack.set('minecraft:enchantment_glint_override', true)
-  } else if (!shouldGlow && currentlyGlowing) {
-    stack.remove('minecraft:enchantment_glint_override')
-  }
+  // Creative mode works on any living entity
+  if (player.creative) return true
+
+  // Owned pets always qualify
+  const owner = entity.getOwner ? entity.getOwner() : null
+  if (owner && owner.uuid.toString() === player.uuid.toString()) return true
+
+  // Allow passive / non-monster living mobs (including modded passive animals)
+  const isMonster =
+    (typeof entity.isMonster === 'function' && entity.isMonster()) ||
+    entity.type.includes('monster')
+  return !isMonster
 }
 
-// Find the entity the player is directly looking at within 5 blocks
-const getLookedAtEntity = (player, maxDistance) => {
-  if (typeof player.rayTrace === 'function') {
-    const rayHit = player.rayTrace(maxDistance, false)
-    if (rayHit && rayHit.entity) return rayHit.entity
-  }
+const spawnToggleParticles = (entity, isProtected) => {
+  const particleId = isProtected ? 'minecraft:happy_villager' : 'minecraft:flame'
+  const yCenter = entity.y + entity.bbHeight * 0.6
 
-  const eyePos = player.getEyePosition(1.0)
-  const lookVec = player.getLookAngle()
-  const endPos = eyePos.add(lookVec.x * maxDistance, lookVec.y * maxDistance, lookVec.z * maxDistance)
-
-  let closestEntity = null
-  let closestDist = maxDistance
-
-  player.level.getEntitiesWithin(player.boundingBox.inflate(maxDistance)).forEach((entity) => {
-    if (entity === player || !entity.isLiving()) return
-    const box = entity.boundingBox.inflate(0.3)
-    const clipHit = box.clip(eyePos, endPos)
-    if (clipHit.isPresent()) {
-      const dist = eyePos.distanceTo(clipHit.get())
-      if (dist < closestDist) {
-        closestDist = dist
-        closestEntity = entity
-      }
-    }
-  })
-
-  return closestEntity
-}
-
-// Toggle enchantment glint on the charm when looking at a protected pet
-PlayerEvents.tick((event) => {
-  const player = event.player
-  if (player.tickCount % 4 !== 0) return
-
-  const mainHand = player.mainHandItem
-  const offHand = player.offHandItem
-  const holdingCharm =
-    mainHand.id === 'kubejs:pet_protection_charm' ||
-    offHand.id === 'kubejs:pet_protection_charm'
-
-  let lookingAtProtectedPet = false
-
-  if (holdingCharm) {
-    const target = getLookedAtEntity(player, 5.0)
-    lookingAtProtectedPet = Boolean(
-      target && target.persistentData && target.persistentData.getBoolean('kubejs_pet_protected')
+  if (typeof entity.level.spawnParticles === 'function') {
+    entity.level.spawnParticles(
+      particleId,
+      false,
+      entity.x,
+      yCenter,
+      entity.z,
+      14,
+      0.35,
+      0.35,
+      0.35,
+      0.02
+    )
+  } else {
+    entity.level.runCommandSilent(
+      `particle ${particleId} ${entity.x} ${yCenter} ${entity.z} 0.35 0.35 0.35 0.02 14 normal`
     )
   }
-
-  updateCharmGlint(mainHand, lookingAtProtectedPet)
-  updateCharmGlint(offHand, lookingAtProtectedPet)
-
-  if (!lookingAtProtectedPet) {
-    for (let i = 0; i < 9; i++) {
-      const slotItem = player.inventory.getStackInSlot(i)
-      if (slotItem.id === 'kubejs:pet_protection_charm' && slotItem !== mainHand && slotItem !== offHand) {
-        updateCharmGlint(slotItem, false)
-      }
-    }
-  }
-})
+}
 
 ItemEvents.entityInteracted((event) => {
   if (event.hand != 'MAIN_HAND') return
@@ -87,15 +54,13 @@ ItemEvents.entityInteracted((event) => {
   const player = event.player
   const entity = event.target
 
-  const owner = entity.getOwner ? entity.getOwner() : null
-  if ((!owner || owner.uuid.toString() !== player.uuid.toString()) || entity.isPassive()) return
+  if (!canProtectEntity(player, entity)) return
 
   const isProtected = !entity.persistentData.getBoolean('kubejs_pet_protected')
   entity.persistentData.putBoolean('kubejs_pet_protected', isProtected)
   entity.setInvulnerable(isProtected)
   entity.setGlowing(true)
-
-  updateCharmGlint(event.item, isProtected)
+  spawnToggleParticles(entity, isProtected)
 
   if (isProtected) {
     entity.health = entity.maxHealth
@@ -115,6 +80,7 @@ ItemEvents.entityInteracted((event) => {
   })
 })
 
+// Block incoming damage in KubeJS 1.21.1 (including Creative-mode hits)
 EntityEvents.beforeHurt((event) => {
   if (event.entity.persistentData.getBoolean('kubejs_pet_protected')) {
     event.setDamage(0)
@@ -122,12 +88,14 @@ EntityEvents.beforeHurt((event) => {
   }
 })
 
+// Backup safety net: immediately restore full HP if any mod bypasses beforeHurt
 EntityEvents.afterHurt((event) => {
   if (event.entity.persistentData.getBoolean('kubejs_pet_protected')) {
     event.entity.health = event.entity.maxHealth
   }
 })
 
+// Re-apply invulnerability and effects when the pet loads back into the world
 EntityEvents.spawned((event) => {
   if (event.entity.persistentData.getBoolean('kubejs_pet_protected')) {
     event.entity.setInvulnerable(true)
@@ -135,6 +103,7 @@ EntityEvents.spawned((event) => {
   }
 })
 
+// Refresh Resistance V, Regeneration V, and Iodine 200 every 5 seconds
 ServerEvents.tick((event) => {
   if (event.server.tickCount % 100 !== 0) return
 
